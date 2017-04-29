@@ -7,7 +7,7 @@ Dataset A contains 111 different monthly time series. Each of this time series p
  
 Each competitor in NN3 was asked to choose one of the two datasets and predict the next 18 corresponding observations.
 
-<img src="https://sourceforge.net/p/gpca/wiki/NN3-NN5%20Competition/attachment/NN3.Example.png" height="150">
+[[img/NN3.Example.png]]
 
 __Fig. 1__ Examples of 3 time series retrieved from the complete dataset (dataset A) of the NN3 Competition. The graphics (a), (b) and (c) correspond to the NN3.109, NN3.110 and NN3.111 time series, respectively.
 ##### 
@@ -19,7 +19,7 @@ However, differently from The NN3 Competition, each of these time series is cons
 
 Each competitor was asked to choose one of these two datasets and predict the next 56 observations for each time series.
 
-<img src="https://sourceforge.net/p/gpca/wiki/NN3-NN5%20Competition/attachment/NN5.Example.png" height="250">
+[[img/NN5.Example.png]]
 
 __Fig. 2__ Examples of 4 time series retrieved from the complete dataset (Dataset A) of the NN5 Competition. The graphics (a), (b), (c) and (d) correspond to the NN5.002, NN5.003, NN5.110 and NN5.111 time series, respectively.
 ##### 
