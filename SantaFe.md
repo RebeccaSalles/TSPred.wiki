@@ -6,14 +6,14 @@ The Santa Fe Time Series Competition (Weigend, 1993) was devised with 6 differen
 Time series A is composed of a clean low-dimensional nonlinear and stationary time series with 1,000 observations, depicted in Fig. 1.  
 
 Competitors were asked to correctly predict the next 100 observations.
-<img src="https://sourceforge.net/p/gpca/wiki/Santa%20Fe%20Competition/attachment/SantaFe.DataSetA.png" height="200">
+[[img/SantaFe.DataSetA.png]]
 
 __Fig. 1__ Santa Fe Competition - time series A
 
 We have also used the competition’s time series D, which is also univariate. Moreover, time series D is a computer-generated, four-dimensional nonlinear time series with non-stationary properties. It contains 100,000 observations and can be observed in Fig. 2. 
 
 Competitors were asked to correctly predict the next 500 observations of this time series. 
-<img src="https://sourceforge.net/p/gpca/wiki/Santa%20Fe%20Competition/attachment/SantaFe.DataSetD.png" height="200">
+[[img/SantaFe.DataSetD.png]]
 
 __Fig. 2__ Santa Fe Competition - time series D
 
@@ -66,7 +66,7 @@ The time series A is present in [TSPred R-Package](Home) as __SantaFe.A__, and t
 ~~~~~~
 ###### 
 ##### Example of plotted graphic:
-<img src="https://sourceforge.net/p/gpca/wiki/Santa%20Fe%20Competition/attachment/DataSetA.png" height="300">
+[[img/DataSetA.png]]
 
 __Fig. 3__ ARIMA predictions (solid line) for the time series of dataset  A of the Santa Fe Competition. The actual time series values are represented by the dashed line.
 
