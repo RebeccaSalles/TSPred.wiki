@@ -8,11 +8,11 @@ EUNITE Competition datasets generally present considerable seasonality due to pr
 
 Based on these datasets, each competitor was asked to predict the next 31 data values corresponding to a month’s daily maximum electrical loads.
 
-<img src="https://sourceforge.net/p/gpca/wiki/EUNITE%20Competition/attachment/EUNITE.MaxLoads.DataSet.png" height="200">
+[[img/EUNITE.MaxLoads.DataSet.png]]
 
 __Fig. 1__ Time series contained within the EUNITE Competition Dataset with the maximum daily electrical loads measured since 1997 until 1998
 
-<img src="https://sourceforge.net/p/gpca/wiki/EUNITE%20Competition/attachment/EUNITE.Temperature.DataSet.png" height="200">
+[[img/EUNITE.Temperature.DataSet.png]]
 
 __Fig. 2__ Time series contained within the EUNITE Competition Dataset with the average daily temperatures measured since 1995 until 1998
 
@@ -56,7 +56,7 @@ ylab="Max load [MW]", xlab="Day", main="Prediction of Maximum Daily Values of El
 ~~~~~~
 ###### 
 ##### Example of plotted graphic:
-<img src="https://sourceforge.net/p/gpca/wiki/EUNITE%20Competition/attachment/EUNITE.MAX.Temp.png" height="300">
+[[img/EUNITE.MAX.Temp.png]]
 
 __Fig. 3__ ARIMA predictions (solid line) for the time series contained within the EUNITE Competition Dataset with the maximum daily electrical loads measured in January 1999. The actual time series values are represented by the dashed line.
 
