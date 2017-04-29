@@ -5,7 +5,7 @@ The CATS Competition (Lendasse et al. 2004, Lendasse  et al. 2007) presented an 
 
 The competition proposed that the competitors predicted the 100 unknown values from the given time series, which are grouped into five non-consecutive blocks of 20 successive values. The CATS Competition time series is depicted in Fig. 1, in which the five blocks of unknown values are referenced.
 
-<img src="https://sourceforge.net/p/gpca/wiki/CATS%20Competition/attachment/CATS.dataset.png" height="200">
+[[img/CATS.dataset.png]]
 
 __Fig. 1__ The CATS Competition time series containing 5 blocks of unknown values, hereby referenced as blocks (a), (b), (c), (d) and (e)
 
@@ -56,7 +56,7 @@ The CATS time series is present in [TSPred R-Package](Home) as __CATS__. The val
 ~~~~~~
 ###### 
 ##### Example of plotted graphic:
-<img src="https://sourceforge.net/p/gpca/wiki/CATS%20Competition/attachment/Extrap-Bloc5.png" height="300">
+[[img/Extrap-Bloc5.png]]
 
 __Fig. 2__ ARIMA predictions (solid line) of the last of the 5 blocks of unknown values of the CATS Competition time series. The actual time series values are represented by the dashed line.
 
