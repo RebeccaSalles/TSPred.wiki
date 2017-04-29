@@ -18,7 +18,7 @@ The second error criterion (E2) was considered relevant because some of the prop
 The CATS time series is present in [TSPred R-Package](Home) as __CATS__. The values which were to be predicted of this times series are also present as __CATS.cont__.
 
 ---
-####Experiment R-Scripts
+#### Experiment R-Scripts
 ~~~~~~
 #Install hydroGOF package, used for calculating MSE errors
 > install.packages("hydroGOF")
@@ -29,8 +29,8 @@ The CATS time series is present in [TSPred R-Package](Home) as __CATS__. The val
 #Load the datasets CATS and CATS.cont
 > data(CATS,CATS.cont)
 ~~~~~~
-######
-######Using interpolation techniques:
+###### 
+###### Using interpolation techniques:
 ~~~~~~
 #Automatically fits ARIMA models to each time series of known values in CATS using interpolation techniques and predicts the values in CATS.cont
 > pred <- arimainterp(CATS,n.ahead=20,extrap=TRUE)
@@ -41,8 +41,8 @@ The CATS time series is present in [TSPred R-Package](Home) as __CATS__. The val
 #Calculates the errors E1 and E2 and binds them in a vector
 > cbind( E1 = sum(MSE*(1/ncol(CATS.cont))), E2 = sum(head(MSE,ncol(CATS.cont)-1)*(1/(ncol(CATS.cont)-1))) )
 ~~~~~~
-######
-######Using only extrapolation techniques:
+###### 
+###### Using only extrapolation techniques:
 ~~~~~~
 #Automatically fits an ARIMA model to each time series of known values in CATS and predicts the values in CATS.cont
 #Also plots the predictions against CATS.cont
@@ -54,15 +54,15 @@ The CATS time series is present in [TSPred R-Package](Home) as __CATS__. The val
 #Calculates the errors E1 and E2 and binds them in a vector
 > cbind( E1 = sum(MSE*(1/ncol(CATS.cont))), E2 = sum(head(MSE,ncol(CATS.cont)-1)*(1/(ncol(CATS.cont)-1))) )
 ~~~~~~
-######
-#####Example of plotted graphic:
+###### 
+##### Example of plotted graphic:
 <img src="https://sourceforge.net/p/gpca/wiki/CATS%20Competition/attachment/Extrap-Bloc5.png" height="300">
 
 __Fig. 2__ ARIMA predictions (solid line) of the last of the 5 blocks of unknown values of the CATS Competition time series. The actual time series values are represented by the dashed line.
 
 ---
-####General R-Functions
-######Using interpolation techniques:
+#### General R-Functions
+###### Using interpolation techniques:
 ~~~~~~
 > ARIMA.CATS.Interp <- function(TimeSeries, TimeSeriesCont){
     if(is.null(TimeSeries)) stop("TimeSeries is required and must have positive length")
@@ -75,13 +75,13 @@ __Fig. 2__ ARIMA predictions (solid line) of the last of the 5 blocks of unknown
     return (cbind( E1 = sum(MSE*(1/ncol(TimeSeriesCont))), E2 = sum(head(MSE,ncol(TimeSeriesCont)-1)*(1/(ncol(TimeSeriesCont)-1))) ))
 }
 ~~~~~~
-######
-######Example:
+###### 
+###### Example:
 ~~~~~~
 > ARIMA.CATS.Interp(CATS,CATS.cont)
 ~~~~~~
-######
-######Using only extrapolation techniques:
+###### 
+###### Using only extrapolation techniques:
 ~~~~~~
 > ARIMA.CATS.Extrap <- function(TimeSeries, TimeSeriesCont, plot=FALSE){
     if(is.null(TimeSeries)) stop("TimeSeries is required and must have positive length")
@@ -94,14 +94,14 @@ __Fig. 2__ ARIMA predictions (solid line) of the last of the 5 blocks of unknown
     return (cbind( E1 = sum(MSE*(1/ncol(TimeSeriesCont))), E2 = sum(head(MSE,ncol(TimeSeriesCont)-1)*(1/(ncol(TimeSeriesCont)-1))) ))
 }
 ~~~~~~
-######
-######Example:
+###### 
+###### Example:
 ~~~~~~
 > ARIMA.CATS.Extrap(CATS,CATS.cont,plot=TRUE)
 ~~~~~~
 
 --- 
-####References
+#### References
 A. Lendasse, E. Oja, O. Simula, M. Verleysen, and others, 2004, Time Series Prediction Competition: The CATS Benchmark, In: IJCNN’2004–International Joint Conference on Neural Networks
 
 A. Lendasse, E. Oja, O. Simula, and M. Verleysen, 2007, Time series prediction competition: The CATS benchmark, Neurocomputing, v. 70, n. 13–15 (Aug.), p. 2325–2329.
