@@ -21,7 +21,7 @@ The Ipea_M and Ipea_D datasets are present in [TSPred R-Package](Home) as __ipea
 
 --- 
 #### References
-Ipea, Ipeadata. Macroeconomic and regional data, Technical Report, http://www.ipeadata. gov.br, 2017.
+Ipea, Ipeadata. Macroeconomic and regional data, Technical Report, http://www.ipeadata.gov.br, 2017.
 
 ---
 [Back to TSPred R-Package](Home)
