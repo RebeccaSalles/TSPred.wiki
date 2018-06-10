@@ -7,7 +7,11 @@ Henceforth, a tutorial for conducting such comparative analysis is presented. Re
 ### Datasets
 ---
 The datasets adopted for comparing the implemented nonstationary time series transformation methods are originated from the time series prediction competitions CATS, NN3 and NN5, and real macroeconomic observations collected
-by the Institute of Applied Economic Research of Brazil (Ipea). A detailed description of the datasets is presented in the following pages:
+by the Institute of Applied Economic Research of Brazil (Ipea). 
+
+These datasets present a reasonable number of time series with different types of nonstationarity and statistical properties. These different properties help provide a good discussion on the effects of the implemented transformation methods to time series prediction.
+
+A detailed description of the datasets is presented in the following pages:
 * __[CATS Competition](CATS)__
 * __[NN3 / NN5 Competition](NN3-NN5)__
 * __[Ipea Dataset](Ipea)__
