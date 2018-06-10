@@ -5,7 +5,7 @@ Most time series models assume the series is stationary, i.e., their statistical
 Henceforth, a tutorial for conducting such comparative analysis is presented. Results show that suitable nonstationary time series transformation methods provided improvements of more than 30% in prediction accuracy for half of the evaluated time series, and improved the prediction in more than 95% for 10% of the time series.
 
 ### Datasets
-
+---
 The datasets adopted for comparing the implemented nonstationary time series transformation methods are the ones originated from the time series prediction competitions CATS, NN3 and NN5, and real macroeconomic observations collected
 by the Institute of Applied Economic Research of Brazil (Ipea).
 
@@ -13,3 +13,12 @@ by the Institute of Applied Economic Research of Brazil (Ipea).
 we have included some benchmark prediction competition datasets:
 * __[The CATS Competition Experiment](CATS)__
 * __[The NN3 / NN5 Competition Experiment](NN3-NN5)__
+
+--- 
+#### References
+A. Lendasse, E. Oja, O. Simula, M. Verleysen, and others, 2004, Time Series Prediction Competition: The CATS Benchmark, In: IJCNN’2004–International Joint Conference on Neural Networks
+
+A. Lendasse, E. Oja, O. Simula, and M. Verleysen, 2007, Time series prediction competition: The CATS benchmark, Neurocomputing, v. 70, n. 13–15 (Aug.), p. 2325–2329.
+
+---
+[Back to TSPred R-Package](Home)
