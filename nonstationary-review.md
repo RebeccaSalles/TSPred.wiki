@@ -12,7 +12,7 @@ by the Institute of Applied Economic Research of Brazil (Ipea). A detailed descr
 * __[NN3 / NN5 Competition](NN3-NN5)__
 * __[Ipea Dataset](Ipea)__
 
-The statistical properties of the presented datasets may be obtained by the following code:
+The presented datasets may be obtained by the following code:
 ###### Loading the datasets:
 ~~~~~~
 #Load TSPred package
@@ -24,9 +24,6 @@ The statistical properties of the presented datasets may be obtained by the foll
 
 --- 
 #### References
-A. Lendasse, E. Oja, O. Simula, M. Verleysen, and others, 2004, Time Series Prediction Competition: The CATS Benchmark, In: IJCNN’2004–International Joint Conference on Neural Networks
-
-A. Lendasse, E. Oja, O. Simula, and M. Verleysen, 2007, Time series prediction competition: The CATS benchmark, Neurocomputing, v. 70, n. 13–15 (Aug.), p. 2325–2329.
 
 ---
 [Back to TSPred R-Package](Home)
