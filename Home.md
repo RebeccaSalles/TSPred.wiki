@@ -11,7 +11,7 @@ __Date:__ 2017-04
 
 __Authors:__ Rebecca Pontes Salles (<rebeccapsalles@acm.org>) and Eduardo Ogasawara (<eogasawara@ieee.org>)
  
-__Description:__ Functions for time series prediction and accuracy assessment using automatic linear modelling. The generated linear models and its yielded prediction errors can be used for benchmarking other time series prediction methods and for creating a demand for the refinement of such methods. For this purpose, benchmark data from prediction competitions may be used.
+__Description:__ Functions for time series prediction and accuracy assessment using automatic linear modeling. The generated linear models and its yielded prediction errors can be used for benchmarking other time series prediction methods and for creating a demand for the refinement of such methods. For this purpose, benchmark data from prediction competitions may be used.
 
 __Available at CRAN:__ <https://CRAN.R-project.org/package=TSPred>
 
@@ -107,7 +107,7 @@ __Acknowledgements:__ The authors thank CNPq for partially sponsoring this work.
 ---
 Developed Baseline Evaluation Processes:
 --
-The TSPred R-Package enables the evaluation of time series prediction methods against ARIMA. ARIMA establishes a baseline linear prediction model that can be consistently used to compare with several other machine learning methods. In order to aid such comparision, we have included some benchmark prediction competition datasets. Some of the cited evaluation processes with respect to 5 of the most important time series prediction competitions organized so far are presented in the following.
+The TSPred R-Package enables the evaluation of time series prediction methods against ARIMA. ARIMA establishes a baseline linear prediction model that can be consistently used to compare with several other machine learning methods. In order to aid such comparison, we have included some benchmark prediction competition datasets. Some of the cited evaluation processes with respect to 5 of the most important time series prediction competitions organized so far are presented in the following.
 
 * __[The Santa Fe Time Series Competition Experiment](SantaFe)__
 * __[The EUNITE Competition Experiment](EUNITE)__
@@ -116,6 +116,11 @@ The TSPred R-Package enables the evaluation of time series prediction methods ag
 
 These competitions were adopted as they maintain their datasets and results available, besides making accessible the papers of a large number of competitors, which describe their applied methods. The works presented in them comprehend a large variety of machine learning methods, which demonstrate great efforts done by the community of scientists on the time series prediction problem through years.
 
-Furthermore, all the selected competitions provide free and easy access to the performance evaluation metrics used, as well as the ranked prediction errors found by each of their 125 competitors. This enabled us to compare the prediction errors and performance of the competitors’ methods against the baseline. Thus, the test and analysis of prediction results is facilitated.
+Furthermore, all the selected competitions provide free and easy access to the performance evaluation metrics used, as well as the ranked prediction errors found by each of their 125 competitors. This enabled us to compare the prediction errors and performance of the competitors’ methods against the baseline. Thus, the test and analysis of prediction results are facilitated.
 
-These selected benchmarks differ from each other in many aspects, such as number of time series and their length, number of observations to be predicted, seasonality, missing data, prediction error metrics, etc.
+These selected benchmarks differ from each other in many aspects, such as the number of time series and their length, number of observations to be predicted, seasonality, missing data, prediction error metrics, etc.
+
+---
+Developed Review of Nonstationary Time Series Transformation Methods:
+--
+Starting from version 4.0, the TSPred R-Package provides functions for addressing nonstationarity in time series. These functions implement several transformation methods which are known for aiding the prediction of nonstationary time series. Using ARMA as a baseline prediction model, TSPred enables the comparative analysis of the effects of each implemented nonstationary time series transformation method to the problem of time series prediction. A tutorial for conducting such comparative analysis is presented in the page  * __[The Santa Fe Time Series Competition Experiment](nonstationary-review)__
