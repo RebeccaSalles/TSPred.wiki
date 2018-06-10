@@ -13,16 +13,13 @@ by the Institute of Applied Economic Research of Brazil (Ipea). A detailed descr
 * __[Ipea Dataset](Ipea)__
 
 The statistical properties of the presented datasets may be obtained by the following code:
+~~~~~~
+#Load TSPred package
+> library("TSPred")
 
-`#Install hydroGOF package, used for calculating MSE errors`
-`> install.packages("hydroGOF")`
-
-`#Load DMwR package`
-`> library("hydroGOF")`
-
-`#Load the datasets CATS and CATS.cont`
-`> data(CATS,CATS.cont)`
-
+#Load the datasets CATS, NN3, NN5, Ipea_D, and Ipea_M 
+> data(CATS,NN3.A,NN5.A,ipeadata_d,ipeadata_m)
+~~~~~~
 
 --- 
 #### References
