@@ -6,8 +6,9 @@ Regarding this issue, starting from version 4.0, the TSPred R-Package provides f
 
 Henceforth, a tutorial for conducting such comparative analysis is presented. Results show that suitable nonstationary time series transformation methods provided improvements of more than 30% in prediction accuracy for half of the evaluated time series, and improved the prediction in more than 95% for 10% of the time series.
 
-### Datasets
 ---
+### Datasets
+
 The datasets adopted for comparing the implemented nonstationary time series transformation methods are originated from the time series prediction competitions CATS, NN3 and NN5, and real macroeconomic observations collected
 by the Institute of Applied Economic Research of Brazil (Ipea). 
 
