@@ -39,7 +39,7 @@ Using ARMA as a baseline prediction model, TSPred enables the comparative analys
 To perform such analysis we may first implement a function like __fittestArimaTrans__ for automatically transforming a time series, performing ARIMA prediction and reverse transforming the predicted values.
 
 #### Transforming a time series, performing ARIMA prediction and reverse transforming predictions
-~~~~~~
+```r
 > fittestArimaTrans <- function(timeseries, timeseries.test, max.d=2, max.D=1, stationary=FALSE, trans=NULL, transPar=NULL, revTrans=NULL, revTransPar=NULL){
     require("forecast")
     
@@ -78,7 +78,7 @@ To perform such analysis we may first implement a function like __fittestArimaTr
     #append results in a list
     return(list(model=fitARIMA, fit.measures=fitness.criteria, pred=pred.mean, errors=pred.criteria))
 }
-~~~~~~
+```
 
 Using __fittestArimaTrans__ we can apply each nonstationary time series transformation method in a prediction problem. When in possession of the returns of the calls for __fittestArimaTrans__, an analysis can be done in order to compare the results of prediction, fitness criteria and prediction error measures. Next, we show examples of calls to
 
@@ -103,7 +103,7 @@ All datasets, implemented functions and results/plots of the described comparati
 
 By loading the R workspaces available in the presented RData files, the experiment and results can be reproduced by using the following calls:
 
-~~~~~~
+```r
 #Required packages for the experiment
 > install.packages(c("TSPred","KFAS","car","forecast","wavelets","EMD","vars"))
 #Required packages for statistical tests
@@ -114,10 +114,10 @@ By loading the R workspaces available in the presented RData files, the experime
 
 > library("TSPred")
 > library("Cairo")
-~~~~~~
+```
 
 ##### __CATS__: Reproducing the experiment with the __CATS__ dataset:
-~~~~~~
+```r
 #Experiment for the CATS dataset
 #Statistical properties across all series
 > statprop_CATS <- TSstats(CATS)
@@ -163,10 +163,10 @@ By loading the R workspaces available in the presented RData files, the experime
 
 #Plot "correlogram" with the p-values resulting from resultsExpStats
 > plotTransformStats(stats_CATS)
-~~~~~~
+```
 
 ##### __NN3__: Reproducing the experiment with the __NN3__ dataset:
-~~~~~~
+```r
 #Experiment for the NN3 dataset
 #Statistical properties across all series
 > statprop_NN3 <- TSstats(NN3.A)
@@ -212,10 +212,10 @@ By loading the R workspaces available in the presented RData files, the experime
 
 #Plot and save "correlograms" with the p-values resulting from resultsExpStats
 > plotTransformStats(stats_NN3)
-~~~~~~
+```
 
 ##### __NN5__: Reproducing the experiment with the __NN5__ dataset:
-~~~~~~
+```r
 #Experiment for the NN5 dataset
 #Statistical properties across all series
 > statprop_NN5 <- TSstats(NN5.A)
@@ -261,10 +261,10 @@ By loading the R workspaces available in the presented RData files, the experime
 
 #Plot "correlogram" with the p-values resulting from resultsExpStats
 > plotTransformStats(stats_NN5)
-~~~~~~
+```
 
 ##### __Ipea_D__: Reproducing the experiment with the __Ipea_D__ dataset:
-~~~~~~
+```r
 #Experiment for the Ipeadata dataset (ipeadata_d: daily, ipeadata_m: monthly)
 #Experiment for the ipeadata_d dataset
 #Statistical properties across all series
@@ -311,10 +311,10 @@ By loading the R workspaces available in the presented RData files, the experime
 
 #Plot "correlogram" with the p-values resulting from resultsExpStats
 > plotTransformStats(stats_ipeadata_d)
-~~~~~~
+```
 
 ##### __Ipea_M__: Reproducing the experiment with the __Ipea_M__ dataset:
-~~~~~~
+```r
 #Experiment for the Ipeadata dataset (ipeadata_d: daily, ipeadata_m: monthly)
 #Experiment for the ipeadata_m dataset
 #Statistical properties across all series
@@ -361,7 +361,7 @@ By loading the R workspaces available in the presented RData files, the experime
 
 #Plot "correlogram" with the p-values resulting from resultsExpStats
 > plotTransformStats(stats_ipeadata_m)
-~~~~~~
+```
 
 ---
 [Back to TSPred R-Package](Home)
