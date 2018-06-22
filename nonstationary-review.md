@@ -116,6 +116,57 @@ By loading the R workspaces available in the presented RData files, the experime
 > library("Cairo")
 ~~~~~~
 
+<details>
+<summary>##### __CATS__: Reproducing the experiment with the __CATS__ dataset</summary>
+~~~~~~
+#Experiment for the CATS dataset
+#Statistical properties across all series
+> statprop_CATS <- TSstats(CATS)
+> View(statprop_CATS)
+
+#Analysis of fittness and prediction of many series and taylor diagram generation
+> CATS.time <- system.time(
+    results_CATS <- TransformsExp(CATS,CATS.cont,rank.by="MSE")
+  )
+  results_CATS <- remove_models(results_CATS)
+
+#overall statistics across all series for each metric: transf X transf (all series must be positive(negative))
+> stats_CATS <- TransformsExpStats(results_CATS,"none")
+> View(stats_CATS$MSE)
+
+#plot taylor diagrams for the transforms predictions of the series
+> TaylorDiag_CATS <- plotTaylorDiagrams(results_CATS,CATS.cont)
+
+#plot barplot with the number of times each transform was in the top 5 results of the series
+> plotwins_CATS <- plotTransformWins(results_CATS,top=5)
+> plotwins_CATS$plot
+> file_name <- "transformWins_CATS.pdf"
+  CairoPDF(file_name,width=4,height=3)
+  plotwins_CATS$plot
+  dev.off()
+
+#plot barplot with the number of times each transform had errors "statistically" smaller than other transform
+> plotwinsStats_CATS <- plotTransformWinsStats(stats_CATS,metric="MSE")
+> plotwinsStats_CATS$plot
+> file_name <- "transformWinsStats_CATS.pdf"
+  CairoPDF(file_name,width=4,height=3)
+  plotwinsStats_CATS$plot
+  dev.off()
+
+#plot scatter plot with the number of times each transform was in the top results of the series and
+#also the number of times each transform had errors "statistically" smaller than other transforms
+> plotAllwins_CATS <- plotAllWins(results=results_CATS,top=5,stats=stats_CATS,metric="MSE")
+> plotAllwins_CATS$plot
+> file_name <- "allTransformWins_CATS.pdf"
+  CairoPDF(file_name,width=5.5,height=4.5)
+  plotAllwins_CATS$plot
+  dev.off()
+
+#Plot "correlogram" with the p-values resulting from resultsExpStats
+> plotTransformStats(stats_CATS)
+~~~~~~
+</details>
+
 ##### __CATS__: Reproducing the experiment with the __CATS__ dataset:
 ~~~~~~
 #Experiment for the CATS dataset
@@ -165,7 +216,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > plotTransformStats(stats_CATS)
 ~~~~~~
 
-##### Reproducing the experiment with the __NN3__ dataset:
+##### __NN3__: Reproducing the experiment with the __NN3__ dataset:
 ~~~~~~
 #Experiment for the NN3 dataset
 #Statistical properties across all series
@@ -214,7 +265,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > plotTransformStats(stats_NN3)
 ~~~~~~
 
-##### Reproducing the experiment with the __NN5__ dataset:
+##### __NN5__: Reproducing the experiment with the __NN5__ dataset:
 ~~~~~~
 #Experiment for the NN5 dataset
 #Statistical properties across all series
@@ -263,7 +314,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > plotTransformStats(stats_NN5)
 ~~~~~~
 
-##### Reproducing the experiment with the __Ipea_D__ dataset:
+##### __Ipea_D__: Reproducing the experiment with the __Ipea_D__ dataset:
 ~~~~~~
 #Experiment for the Ipeadata dataset (ipeadata_d: daily, ipeadata_m: monthly)
 #Experiment for the ipeadata_d dataset
@@ -313,7 +364,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > plotTransformStats(stats_ipeadata_d)
 ~~~~~~
 
-##### Reproducing the experiment with the __Ipea_M__ dataset:
+##### __Ipea_M__: Reproducing the experiment with the __Ipea_M__ dataset:
 ~~~~~~
 #Experiment for the Ipeadata dataset (ipeadata_d: daily, ipeadata_m: monthly)
 #Experiment for the ipeadata_m dataset
