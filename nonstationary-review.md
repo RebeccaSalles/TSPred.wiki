@@ -21,13 +21,13 @@ A detailed description of the datasets is presented in the following pages:
 
 The presented datasets may be obtained by the following code:
 ###### Loading the datasets:
-~~~~~~
+```r
 #Load TSPred package
 > library("TSPred")
 
 #Load the datasets CATS, NN3, NN5, Ipea_D, and Ipea_M 
 > data(CATS,NN3.A,NN5.A,ipeadata_d,ipeadata_m)
-~~~~~~
+```
 
 --- 
 ### Comparing nonstationary time series transformation methods
