@@ -118,7 +118,7 @@ By loading the R workspaces available in the presented RData files, the experime
 
 <details>
 <summary>##### __CATS__: Reproducing the experiment with the __CATS__ dataset</summary>
-~~~~~~
+```
 #Experiment for the CATS dataset
 #Statistical properties across all series
 > statprop_CATS <- TSstats(CATS)
@@ -164,7 +164,7 @@ By loading the R workspaces available in the presented RData files, the experime
 
 #Plot "correlogram" with the p-values resulting from resultsExpStats
 > plotTransformStats(stats_CATS)
-~~~~~~
+```
 </details>
 
 ##### __CATS__: Reproducing the experiment with the __CATS__ dataset:
