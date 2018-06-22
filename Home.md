@@ -6,12 +6,12 @@
 
 ## TSPred Package for R : Functions for Benchmarking Time Series Prediction
 
-__Current Version:__ 3.0.2
-__Date:__ 2017-04
+__Current Version:__ 4.0
+__Date:__ 2018-06
 
 __Authors:__ Rebecca Pontes Salles (<rebeccapsalles@acm.org>) and Eduardo Ogasawara (<eogasawara@ieee.org>)
  
-__Description:__ Functions for time series prediction and accuracy assessment using automatic linear modeling. The generated linear models and its yielded prediction errors can be used for benchmarking other time series prediction methods and for creating a demand for the refinement of such methods. For this purpose, benchmark data from prediction competitions may be used.
+__Description:__ Functions for time series preprocessing, decomposition, prediction and accuracy assessment using automatic linear modelling. The generated linear models and its yielded prediction errors can be used for benchmarking other time series prediction methods and for creating a demand for the refinement of such methods. For this purpose, benchmark data from prediction competitions may be used.
 
 __Available at CRAN:__ <https://CRAN.R-project.org/package=TSPred>
 
@@ -36,15 +36,16 @@ __Acknowledgements:__ The authors thank CNPq for partially sponsoring this work.
 * __fittestArimaKF__ - Automatic ARIMA fitting and prediction with Kalman filter.
 * __fittestPolyR__ - Automatic fitting and prediction of polynomial regression.
 * __fittestPolyRKF__ - Automatic fitting and prediction of polynomial regression with Kalman filter.
-* __arimapred__ - Automatic ARIMA fitting and prediction.
-* __marimapred__ - Multiple time series automatic ARIMA fitting and prediction.
-* __arimainterp__ - Interpolation of unknown values using automatic ARIMA fitting and prediction.
+
+* __fittestMAS__ - Automatic prediction with moving average smoothing.
+* __fittestWavelet__ - Automatic prediction with wavelet transform.
+* __fittestEMD__ - Automatic prediction with empirical mode decomposition.
 
 ### __Examples:__
 #### Fittest linear model:
 ~~~~~~
 > data(CATS,CATS.cont)
-> fittest <- fittestLM(CATS[,1],CATS.cont[,1], maxorder=5, se.fit=TRUE, filtered=TRUE)
+> fittest <- fittestLM(CATS[,1],CATS.cont[,1])
 #fittest model information
 > fittest$rank[1,]
 #predictions of the fittest model
@@ -71,37 +72,50 @@ __Acknowledgements:__ The authors thank CNPq for partially sponsoring this work.
 > data(CATS,CATS.cont)
 > fArima <- fittestArima(CATS[,1],CATS.cont[,1])
 #predicted values
-> pred <- fArima$pred$pred
+> pred <- fArima$pred$mean
 #model information
 > cbind(AICc=fArima$AICc, AIC=fArima$AIC, BIC=fArima$BIC, logLik=fArima$logLik, MSE=fArima$MSE, NMSE=fArima$NMSE, MAPE=fArima$MSE, sMAPE=fArima$MSE, MaxError=fArima$MaxError)
 ~~~~~~
 ##### 5 - Automatic fitting with Kalman filter, prediction and accuracy evaluation:
 ~~~~~~
 > data(CATS,CATS.cont)
-> fArimaKF <- fittestArimaKF(CATS[,2],CATS.cont[,2], se.fit=TRUE, filtered=TRUE)
+> fArimaKF <- fittestArimaKF(CATS[,2],CATS.cont[,2])
 #predicted values and estimated standard errors
 > pred <- fArimaKF$pred
-#model information
-> fArimaKF$rank[1,]
 ~~~~~~
 #### Polynomial regression fitting and prediction:
 ##### 1 - Automatic fitting, prediction and accuracy evaluation:
 ~~~~~~
 > data(CATS,CATS.cont)
-> fPolyR <- fittestPolyR(CATS[,1],CATS.cont[,1], maxorder=5, se.fit=TRUE)
-#predicted values and estimated standard errors
+> fPolyR <- fittestPolyR(CATS[,3],CATS.cont[,3])
+#predicted values
 > pred <- fPolyR$pred
-#model information
-> fPolyR$rank[1,]
 ~~~~~~
 ##### 2 - Automatic fitting with Kalman filter, prediction and accuracy evaluation:
 ~~~~~~
 > data(CATS,CATS.cont)
-> fPolyRKF <- fittestPolyRKF(CATS[,1],CATS.cont[,1], maxorder=5, se.fit=TRUE, filtered=TRUE)
-#predicted values and estimated standard errors
+> fPolyRKF <- fittestPolyRKF(CATS[,1],CATS.cont[,1])
+#predicted values
 > pred <- fPolyRKF$pred
-#model information
-> fPolyRKF$rank[1,]
+~~~~~~
+#### Automatic moving average smoothing and ARIMA prediction:
+~~~~~~
+> data(CATS,CATS.cont)
+> fMAS <- fittestMAS(CATS[,1],h=20,model="arima")
+#automatically selected order of moving average
+> mas.order <- fMAS$order
+~~~~~~
+#### Automatic wavelet transform and ARIMA prediction:
+~~~~~~
+> data(CATS,CATS.cont)
+> fW <- fittestWavelet(CATS[,1],h=20,model="arima")
+#plot wavelet transform/decomposition
+> plot(fW$WT)
+~~~~~~
+#### Automatic empirical mode decomposition and VAR prediction:
+~~~~~~
+> data(CATS,CATS.cont)
+> femd <- fittestEMD(CATS[,1],h=20)
 ~~~~~~
 
 ---
