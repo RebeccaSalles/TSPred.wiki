@@ -89,8 +89,6 @@ Using __fittestArimaTrans__ we can apply each nonstationary time series transfor
 --- 
 ### Results and experiment reproducibility
 
-#### Experiment files and results
-
 All datasets, implemented functions and results/plots of the described comparative analysis are available in the following RData files.
 
 * For the CATS dataset: __[Exp_Results_CATS.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_CATS.RData)__
@@ -98,8 +96,6 @@ All datasets, implemented functions and results/plots of the described comparati
 * For the NN5 dataset: __[Exp_Results_NN5.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_NN5.RData)__
 * For the Ipea_D dataset: __[Exp_Results_IpeaData_D.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_IpeaData_D.RData)__
 * For the Ipea_M dataset: __[Exp_Results_IpeaData_M.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_IpeaData_M.RData)__
-
-#### Reproducing the experiment
 
 By loading the R workspaces available in the presented RData files, the experiment and results can be reproduced by using the following calls:
 
@@ -116,7 +112,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > library("Cairo")
 ```
 
-##### __CATS__: Reproducing the experiment with the __CATS__ dataset:
+#### __CATS__: Reproducing the experiment with the __CATS__ dataset:
 ```r
 #Experiment for the CATS dataset
 #Statistical properties across all series
@@ -165,7 +161,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > plotTransformStats(stats_CATS)
 ```
 
-##### __NN3__: Reproducing the experiment with the __NN3__ dataset:
+#### __NN3__: Reproducing the experiment with the __NN3__ dataset:
 ```r
 #Experiment for the NN3 dataset
 #Statistical properties across all series
@@ -214,7 +210,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > plotTransformStats(stats_NN3)
 ```
 
-##### __NN5__: Reproducing the experiment with the __NN5__ dataset:
+#### __NN5__: Reproducing the experiment with the __NN5__ dataset:
 ```r
 #Experiment for the NN5 dataset
 #Statistical properties across all series
@@ -263,7 +259,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > plotTransformStats(stats_NN5)
 ```
 
-##### __Ipea_D__: Reproducing the experiment with the __Ipea_D__ dataset:
+#### __Ipea_D__: Reproducing the experiment with the __Ipea_D__ dataset:
 ```r
 #Experiment for the Ipeadata dataset (ipeadata_d: daily, ipeadata_m: monthly)
 #Experiment for the ipeadata_d dataset
@@ -313,7 +309,7 @@ By loading the R workspaces available in the presented RData files, the experime
 > plotTransformStats(stats_ipeadata_d)
 ```
 
-##### __Ipea_M__: Reproducing the experiment with the __Ipea_M__ dataset:
+#### __Ipea_M__: Reproducing the experiment with the __Ipea_M__ dataset:
 ```r
 #Experiment for the Ipeadata dataset (ipeadata_d: daily, ipeadata_m: monthly)
 #Experiment for the ipeadata_m dataset
