@@ -52,7 +52,7 @@ __Acknowledgements:__ The authors thank CNPq for partially sponsoring this work.
 > fittest$ranked.results[[1]]$pred
 ~~~~~~
 #### ARIMA fitting and prediction:
-##### 1 - Single univariate time series:
+###### 1 - Single univariate time series:
 ~~~~~~
 > data(SantaFe.A)
 > arimapred(SantaFe.A[,1],n.ahead=100)
