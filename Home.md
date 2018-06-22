@@ -7,7 +7,6 @@
 ## TSPred Package for R : Functions for Benchmarking Time Series Prediction
 
 __Current Version:__ 4.0
-
 __Date:__ 2018-06
 
 __Authors:__ Rebecca Pontes Salles (<rebeccapsalles@acm.org>) and Eduardo Ogasawara (<eogasawara@ieee.org>)
@@ -31,13 +30,13 @@ __Acknowledgements:__ The authors thank CNPq for partially sponsoring this work.
 ~~~~~~
 #####
 ### Most important functions:
-
+#### Fittest linear models:
 * __fittestLM__ - Automatically finding fittest linear model for prediction.
 * __fittestArima__ - Automatic ARIMA fitting, prediction and accuracy evaluation.
 * __fittestArimaKF__ - Automatic ARIMA fitting and prediction with Kalman filter.
 * __fittestPolyR__ - Automatic fitting and prediction of polynomial regression.
 * __fittestPolyRKF__ - Automatic fitting and prediction of polynomial regression with Kalman filter.
-
+#### Automatic preprocessing/decomposition and prediction:
 * __fittestMAS__ - Automatic prediction with moving average smoothing.
 * __fittestWavelet__ - Automatic prediction with wavelet transform.
 * __fittestEMD__ - Automatic prediction with empirical mode decomposition.
