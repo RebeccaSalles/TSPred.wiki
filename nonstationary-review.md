@@ -116,17 +116,19 @@ By loading the R workspaces available in the presented RData files, the experime
 > library("Cairo")
 ~~~~~~
 
-##### Reproducing the experiment with the __CATS__ dataset:
+##### __CATS__: Reproducing the experiment with the __CATS__ dataset:
 ~~~~~~
 #Experiment for the CATS dataset
 #Statistical properties across all series
 > statprop_CATS <- TSstats(CATS)
 > View(statprop_CATS)
+
 #Analysis of fittness and prediction of many series and taylor diagram generation
 > CATS.time <- system.time(
     results_CATS <- TransformsExp(CATS,CATS.cont,rank.by="MSE")
   )
   results_CATS <- remove_models(results_CATS)
+
 #overall statistics across all series for each metric: transf X transf (all series must be positive(negative))
 > stats_CATS <- TransformsExpStats(results_CATS,"none")
 > View(stats_CATS$MSE)
