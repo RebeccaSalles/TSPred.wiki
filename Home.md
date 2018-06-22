@@ -7,6 +7,7 @@
 ## TSPred Package for R : Functions for Benchmarking Time Series Prediction
 
 __Current Version:__ 4.0
+
 __Date:__ 2018-06
 
 __Authors:__ Rebecca Pontes Salles (<rebeccapsalles@acm.org>) and Eduardo Ogasawara (<eogasawara@ieee.org>)
@@ -137,4 +138,6 @@ These selected benchmarks differ from each other in many aspects, such as the nu
 ---
 Developed Review of Nonstationary Time Series Transformation Methods:
 --
-Starting from version 4.0, the TSPred R-Package provides functions for addressing nonstationarity in time series. These functions implement several transformation methods which are known for aiding the prediction of nonstationary time series. Using ARMA as a baseline prediction model, TSPred enables the comparative analysis of the effects of each implemented nonstationary time series transformation method to the problem of time series prediction. A tutorial for conducting such comparative analysis is presented in the page: __[An Experimental Review of Nonstationary Time Series Transformation Methods](nonstationary-review)__
+Starting from version 4.0, the TSPred R-Package provides functions for addressing nonstationarity in time series. These functions implement several transformation methods which are known for aiding the prediction of nonstationary time series. Using ARMA as a baseline prediction model, TSPred enables the comparative analysis of the effects of each implemented nonstationary time series transformation method to the problem of time series prediction. A tutorial for conducting such comparative analysis is presented in the page:
+
+__[An Experimental Review of Nonstationary Time Series Transformation Methods](nonstationary-review)__
