@@ -1,61 +1,31 @@
-# Problems and Background
-
-A general univariate nonstationary time series prediction process is
-presented in Figure [1][]. It provides a systematic way of predicting a
-time series based on a particular setup of preprocessing methods and
-prediction model. The process depicted in Figure [1][] also focus on
-prediction/model evaluation, that is, evaluation of the accuracy of
-prediction and/or the quality of fitness of a model. Such evaluation may
-indicate a demand for refining and perfecting the preprocessing-model
-setup and/or its parameters to obtain a more accurate model and lower
-prediction errors. This process may be repeated if the evaluated time
-series prediction setup does not reach a desired performance .
-
-![](https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/prediction.jpg)
-#### __Figure 1-__ Activity diagram for time series prediction methodology
-
-In order to infer the adequacy of prediction results, it becomes
-important to adopt a benchmarking process. During a benchmarking
-process, given an input nonstationary time series, values predicted by a
-particular setup of preprocessing methods and prediction model (and
-their parameters) are compared to the ones found by other possible
-setups. Benchmarking provides a way of upraising relative quality of
-predictions and inferring adequate preprocessing-model setups for a
-particular nonstationary time series application.
-
-## Software Architecture
+# TSPred Architecture
 
 The main classes that represent the concept and structure of the
-framework are depicted in Figure [1][]. The main class of the framework
+TSPred framework are depicted in Figure 1. The main class of the framework
 is named *tspred*, standing for "time series prediction". An instance of
 this class represents a particular time series prediction application.
-This class encapsulates the process of Figure[\[fig:predProc\]][2] and
-all the elements (attributes) and activities (class methods) necessary
-to fulfill it.
 
-![](https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/class_diagram.jpg)
-#### __Figure 2-__ Class diagram for the time series prediction benchmarking framework
+<p align="center">
+<img src="https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/class_diagram.jpg" alt="Class diagram for the time series prediction benchmarking framework" width="500" align="middle">
+</p>
+<p align="center">
+<b>Figure 1-</b> Class diagram for the time series prediction benchmarking framework
+</p>
+
+#### 
 
 The *tspred* class has three main parts, namely the *processing*,
 *modeling*, and *evaluating*. The *processing* class corresponds to
 general preprocessing and transformation methods (represented by the
 *prep* class) and their respective reverse transformations (represented
-by the *postp* class). Thus, the *processing* class encapsulates methods
-for performing the activities 1 and 4 of the diagram in
-Figure[\[fig:predProc\]][2]. The *modeling* class corresponds to methods
+by the *postp* class). The *modeling* class corresponds to methods
 for training and predicting a particular time series model (represented
-by the *train* and *pred* classes, respectively). Thus, the *modeling*
-class encapsulates methods for performing the activities 2 and 3 of the
-diagram in Figure[\[fig:predProc\]][2]. Finally, the *evaluating* class
+by the *train* and *pred* classes, respectively). Finally, the *evaluating* class
 corresponds to methods for evaluating quality of predictions and model
-fitness, encapsulating methods for performing the activity 5 of the
-diagram in Figure[\[fig:predProc\]][2]. All *prep*, *postp*, *train*,
+fitness. All *prep*, *postp*, *train*,
 *pred* and *evaluating* classes contain two main attributes, namely the
 function that implements their respective method (*func*) and a list of
 its parameters to be passed as input (*par*).
-
-  [1]: #fig:predProc
-  [2]: #fig:classdiag
 
 Generally the *tspred* class contains (i) one *processing* object for
 subsetting a time series into training and evaluation datasets
@@ -66,8 +36,8 @@ modeling and predicting a time series (*modeling* attribute); and (iv)
 none or several *evaluating* objects for evaluating the modeling and/or
 prediction of the given time series (*evaluating* attribute). Besides
 the aforementioned attributes, the *tspred* class also contains the
-input and output elements necessary for performing the activities in
-Figure [\[fig:predProc\]][1]. The attribute *data* contains all the time
+input and output elements necessary for performing the activities of time series prediction.
+The attribute *data* contains all the time
 series data concerning a particular application. It contains the
 original time series which is given as input to (i); the resulting
 training and evaluation datasets which are given as input to (ii); and
@@ -90,10 +60,10 @@ is responsible for defining (instantiating) a particular time series
 prediction application. Nearly all class methods return a current
 *tspred* object with updated output elements and parameters.
 Particularly, the *subset* and *preprocess* class methods together
-perform the activity 1 of Figure[\[fig:predProc\]][1]. While the
+perform the first activity of time series prediction, i.e., data preprocessing and sampling. While the
 *train*, *predict*, *postprocess* and *evaluate* class methods perform
-activities 2 to 5, respectively. Moreover, the class method *workflow*
-encompasses all activities from 1 to 5. Highlight is given to the class
+the activities of model training, model prediction, data postprocessing, and prediction/model evaluation, respectively. Moreover, the class method *workflow*
+encompasses all these activities. Highlight is given to the class
 method *benchmark* that ranks the time series prediction applications
 described by a list of *tspred* objects based on the collected
 evaluation metrics.
@@ -105,33 +75,21 @@ for both linear and machine learning models; and (iii) machine learning
 methodology tasks performed during training and prediction activities,
 among others.
 
-# Implementation and Empirical Results
+## Implementation
 
-Following the framework structure depicted in Figure
-[\[fig:classdiag\]][1], specific methods that help describe a time
+Following the framework structure depicted in Figure 1, specific methods that help describe a time
 series prediction application (represented by the *tspred* class) can be
 implemented by extending the *processing*, *modeling*, and *evaluating*
 classes. This implementation design allows the user to define and apply
 any customized time series prediction methods according to demand.
 
 Nonetheless, the framework developed includes the implementation of the
-main nonstationary time series transformation methods , namely the <span
-acronym-label="LT" acronym-form="singular+short">LT</span>, <span
-acronym-label="BCT" acronym-form="singular+short">BCT</span>, <span
-acronym-label="PCT" acronym-form="singular+short">PCT</span>, <span
-acronym-label="MAS" acronym-form="singular+short">MAS</span>, <span
-acronym-label="DT" acronym-form="singular+short">DT</span>, <span
-acronym-label="DIF" acronym-form="singular+short">DIF</span>, <span
-acronym-label="EMD" acronym-form="singular+short">EMD</span> and <span
-acronym-label="WT" acronym-form="singular+short">WT</span>. Furthermore,
+main nonstationary time series transformation methods, namely the logarithmic transform (LT), Box-Cox  transform  (BCT), percentage change transform (PCT), moving average smoother (MAS),and simple  differencing  (DIF), empirical mode decomposition (EMD) and wavelet transform (WT). Furthermore,
 it implements other relevant preprocessing methods for time series
-prediction with <span acronym-label="MLM"
-acronym-form="singular+short">MLM</span>, including subsetting time
+prediction with MLM, including subsetting time
 series data into training and evaluation datasets; subsetting the time
 series data into sliding windows; handling of missing values; and
-finally data normalization via <span acronym-label="MM"
-acronym-form="singular+short">MM</span> and <span acronym-label="AN"
-acronym-form="singular+short">AN</span> methods .
+finally data normalization via Min-max normalization (MM) andAdaptive normalization (AN) methods.
 
 Methods for training and prediction were implemented by extending
 (generalizing) the *modeling* class. A second level of generalization
@@ -144,71 +102,39 @@ coercing data into sliding windows, while the *proc* attribute
 corresponds to a list of *processing* objects for performing
 normalization and/or transformation of the data to serve as input for
 machine learning model training and prediction. The subclasses of the
-*linear* class represent the models <span acronym-label="ARIMA"
-acronym-form="singular+short">ARIMA</span>, <span acronym-label="HW"
-acronym-form="singular+short">HW</span>, <span acronym-label="TF"
-acronym-form="singular+short">TF</span>, <span acronym-label="ETS"
-acronym-form="singular+short">ETS</span> and <span acronym-label="PR"
-acronym-form="singular+short">PR</span>, whereas, the subclasses of the
-*MLM* class represent the models generated by <span acronym-label="NNET"
-acronym-form="singular+short">NNET</span>, <span acronym-label="RFrst"
-acronym-form="singular+short">RFrst</span>, <span acronym-label="RBF"
-acronym-form="singular+short">RBF</span>, <span acronym-label="SVM"
-acronym-form="singular+short">SVM</span>, <span acronym-label="MLP"
-acronym-form="singular+short">MLP</span>, <span acronym-label="ELM"
-acronym-form="singular+short">ELM</span>, <span acronym-label="CNN"
-acronym-form="singular+short">CNN</span> and <span acronym-label="LSTM"
-acronym-form="singular+short">LSTM</span>, respectively.
+*linear* class represent the models autoregressive integrated moving average (ARIMA); Holt-Winter’s exponential smooth-ing (HW); theta forecasting (TF); and exponential smoothing state space model (ETS), whereas, the subclasses of the
+*MLM* class represent the models generated by feed-forward neural network (NNET); random forest regression (RFrst); radial basis function network (RBF); support vector machine (SVM); multilayer perceptron network (MLP); extreme learning machines network (ELM); convolutional neural network (CNN) and long short-term memory neural network (LSTM), respectively.
 
-![](https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/subclasses-mdl.jpg)
-#### __Figure 2-__ Generalization of the _modeling_ class
+<p align="center">
+<img src="https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/subclasses-mdl.jpg" alt="Generalization of the modeling class" width="500" align="middle">
+</p>
+<p align="center">
+<b>Figure 2-</b> Generalization of the <i>modeling</i> class
+</p>
 
 The methods for generating metrics for evaluating nonstationary time
 series prediction and modeling were implemented by extending the
 *evaluating* class. A second level of generalization was added in order
 to specify classes for prediction accuracy (error) measures (*error*) or
 model fitting criteria (*fitness*). The subclasses of the *error* class
-represent the prediction accuracy measures <span acronym-label="MSE"
-acronym-form="singular+short">MSE</span>, <span acronym-label="NMSE"
-acronym-form="singular+short">NMSE</span>, <span acronym-label="RMSE"
-acronym-form="singular+short">RMSE</span>, <span acronym-label="MAPE"
-acronym-form="singular+short">MAPE</span>, <span acronym-label="sMAPE"
-acronym-form="singular+short">sMAPE</span>, and maximal error
+represent the prediction accuracy measures Mean  Square  Error  (MSE);  Normalized  MSE  (NMSE);  rootmean  square  errors  (RMSE);  Mean  Absolute  Percentage  Error (MAPE); symmetric MAPE (sMAPE); and maximal error
 (*MAXError*), and the subclasses of the *fitness* class represent the
-model fitting criteria <span acronym-label="AIC"
-acronym-form="singular+short">AIC</span>, <span acronym-label="AICc"
-acronym-form="singular+short">AICc</span>, <span acronym-label="BIC"
-acronym-form="singular+short">BIC</span>, and log-likelihood (*logLik*),
+model fitting criteria Akaike Information Criterion (AIC), corrected Akaike Information Criterion (AICc); Bayesian Information Criterion (BIC); and log-likelihood (*logLik*),
 respectively. A description of the implemented metrics can be found in
-the work of Davydenko and Fildes .
+the work of [Davydenko and Fildes](https://doi.org/10.1016/j.ijforecast.2012.09.002).
 
-![](https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/subclasses-eval.jpg)
-#### __Figure 2-__ Generalization of the _evaluating_ class
+<p align="center">
+<img src="https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/subclasses-eval.jpg" alt="Generalization of the evaluatingclass" width="500" align="middle">
+</p>
+<p align="center">
+<b>Figure 3-</b> Generalization of the <i>evaluating</i> class
+</p>
 
 The implementation of the framework structure depicted in Figure
-[\[fig:classdiag\]][1] and all its subclasses was performed using the R
+1 and all its subclasses was performed using the R
 and its provided package resources. The classes of the framework follow
-the S3 class system . The framework is contained within the version 5.0
+the S3 class system. The framework is contained within the version 5.0
 of the R-package *TSPred* for benchmarking nonstationary time series
-prediction. *TSPred* is freely available at <span acronym-label="CRAN"
-acronym-form="singular+short">CRAN</span> which hosts contributed
+prediction. *TSPred* is freely available at CRAN which hosts contributed
 packages for R from users worldwide. For more implementation details,
-please refer to the documentation of *TSPred* .
-
-The framework available in *TSPred* was extensively used in order to
-make possible experimental comparative analysis of time series
-prediction found in literature. Salles et al. used TSPred for
-benchmarking <span acronym-label="MLM"
-acronym-form="singular+short">MLM</span> for univariate time series
-prediction based on a linear benchmark model and benchmark datasets from
-time series prediction competitions. Salles et al. , on the other hand,
-used the developed framework in order to benchmark and analyse different
-transformation methods and their effects on nonstationary time series
-prediction using benchmark datasets from time series prediction
-competitions and other real macroeconomic datasets. All datasets adopted
-by these two works are available within *TSPred*. The results produced
-by the framework shown to be useful either for indicating demands for
-improving prediction setups, or for selecting appropriate
-transformation-model combinations for a nonstationary time series
-application. For more details on empirical results, please refer to
-these works.
+please refer to the documentation of *TSPred*.
