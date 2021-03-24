@@ -111,7 +111,7 @@ __Acknowledgements:__ The authors thank CNPq, CAPES, and FAPERJ for partially sp
 ---
 ### Package architecture:
 
-See the wiki page: __[The Santa Fe Time Series Competition Experiment](SantaFe)
+See the wiki page: __[TSPred Architecture](software_architecture)
 
 ---
 ## Developed works enabled by _TSPred_:
