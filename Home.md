@@ -109,9 +109,7 @@ __Acknowledgements:__ The authors thank CNPq, CAPES, and FAPERJ for partially sp
 * __fittestEMD__ - Automatic prediction with empirical mode decomposition
 
 ---
-### Package architecture:
-
-See the wiki page: __[TSPred Architecture](software_architecture)
+### Package architecture: __[TSPred Architecture](software_architecture)__
 
 ---
 ## Developed works enabled by _TSPred_:
