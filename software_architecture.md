@@ -11,9 +11,8 @@ setup and/or its parameters to obtain a more accurate model and lower
 prediction errors. This process may be repeated if the evaluated time
 series prediction setup does not reach a desired performance .
 
-
 <figure>
-<embed src="images/prediction.pdf" id="fig:predProc" style="width:45.0%" /><figcaption aria-hidden="true">Activity diagram for time series prediction methodology</figcaption>
+<embed src="https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/class_diagram.jpg" id="fig:predProc" style="width:45.0%" /><figcaption aria-hidden="true">Activity diagram for time series prediction methodology</figcaption>
 </figure>
 
 In order to infer the adequacy of prediction results, it becomes
