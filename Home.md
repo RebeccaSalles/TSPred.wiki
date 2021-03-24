@@ -109,6 +109,11 @@ __Acknowledgements:__ The authors thank CNPq, CAPES, and FAPERJ for partially sp
 * __fittestEMD__ - Automatic prediction with empirical mode decomposition
 
 ---
+### Package architecture:
+
+See the wiki page: __[The Santa Fe Time Series Competition Experiment](SantaFe)
+
+---
 ## Developed works enabled by _TSPred_:
 
 ### Benchmarking machine learning methods using linear models for univariate time series prediction ([IJCNN 2017](https://doi.org/10.1109/IJCNN.2017.7966139)):
