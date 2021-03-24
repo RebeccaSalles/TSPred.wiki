@@ -11,9 +11,8 @@ setup and/or its parameters to obtain a more accurate model and lower
 prediction errors. This process may be repeated if the evaluated time
 series prediction setup does not reach a desired performance .
 
-<figure>
-<embed src="https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/class_diagram.jpg" id="fig:predProc" style="width:45.0%" /><figcaption aria-hidden="true">Activity diagram for time series prediction methodology</figcaption>
-</figure>
+![](https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/prediction.jpg)
+#### __Figure 1-__ Activity diagram for time series prediction methodology
 
 In order to infer the adequacy of prediction results, it becomes
 important to adopt a benchmarking process. During a benchmarking
@@ -34,9 +33,8 @@ This class encapsulates the process of Figure[\[fig:predProc\]][2] and
 all the elements (attributes) and activities (class methods) necessary
 to fulfill it.
 
-<figure>
-<embed src="images/class_diagram.pdf" id="fig:classdiag" style="width:49.0%" /><figcaption aria-hidden="true">Class diagram for the time series prediction benchmarking framework</figcaption>
-</figure>
+![](https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/class_diagram.jpg)
+#### __Figure 2-__ Class diagram for the time series prediction benchmarking framework
 
 The *tspred* class has three main parts, namely the *processing*,
 *modeling*, and *evaluating*. The *processing* class corresponds to
@@ -162,9 +160,8 @@ acronym-form="singular+short">ELM</span>, <span acronym-label="CNN"
 acronym-form="singular+short">CNN</span> and <span acronym-label="LSTM"
 acronym-form="singular+short">LSTM</span>, respectively.
 
-<figure>
-<embed src="images/subclasses-mdl.pdf" id="fig:subclassesMdl" style="width:45.0%" /><figcaption aria-hidden="true">Generalization of the <em>modeling</em> class</figcaption>
-</figure>
+![](https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/subclasses-mdl.jpg)
+#### __Figure 2-__ Generalization of the _modeling_ class
 
 The methods for generating metrics for evaluating nonstationary time
 series prediction and modeling were implemented by extending the
@@ -185,9 +182,8 @@ acronym-form="singular+short">BIC</span>, and log-likelihood (*logLik*),
 respectively. A description of the implemented metrics can be found in
 the work of Davydenko and Fildes .
 
-<figure>
-<embed src="images/subclasses-eval.pdf" id="fig:subclassesEval" style="width:45.0%" /><figcaption aria-hidden="true">Generalization of the <em>evaluating</em> class</figcaption>
-</figure>
+![](https://github.com/RebeccaSalles/TSPred/raw/master/class-diagrams/subclasses-eval.jpg)
+#### __Figure 2-__ Generalization of the _evaluating_ class
 
 The implementation of the framework structure depicted in Figure
 [\[fig:classdiag\]][1] and all its subclasses was performed using the R
