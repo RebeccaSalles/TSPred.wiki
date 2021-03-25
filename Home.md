@@ -112,7 +112,18 @@ __Acknowledgements:__ The authors thank CNPq, CAPES, and FAPERJ for partially sp
 ### Package architecture: __[TSPred Architecture](software_architecture)__
 
 ---
+### Empirical results: __[]()__
+
+---
 ## Developed works enabled by _TSPred_:
+
+### Experimental Review of Nonstationary Time Series Transformation Methods ([Knowledge-Based Systems 2019](https://doi.org/10.1016/j.knosys.2018.10.041)):
+
+Starting from version 4.0, the TSPred R-Package provides functions for addressing nonstationarity in time series. These functions implement several transformation methods which are known for aiding the prediction of nonstationary time series. Using ARMA as a baseline prediction model, TSPred enables the comparative analysis of the effects of each implemented nonstationary time series transformation method to the problem of time series prediction. 
+
+Datasets, code and results of a thorough experiment for reviewing nonstationary time series transformation methods using the functions available in TSPred are presented in the page:
+
+__[An Experimental Review of Nonstationary Time Series Transformation Methods](nonstationary-review)__
 
 ### Benchmarking machine learning methods using linear models for univariate time series prediction ([IJCNN 2017](https://doi.org/10.1109/IJCNN.2017.7966139)):
 
@@ -128,11 +139,3 @@ These competitions were adopted as they maintain their datasets and results avai
 Furthermore, all the selected competitions provide free and easy access to the performance evaluation metrics used, as well as the ranked prediction errors found by each of their 125 competitors. This enabled us to compare the prediction errors and performance of the competitors’ methods against the baseline. Thus, the test and analysis of prediction results are facilitated.
 
 These selected benchmarks differ from each other in many aspects, such as the number of time series and their length, number of observations to be predicted, seasonality, missing data, prediction error metrics, etc.
-
-### Experimental Review of Nonstationary Time Series Transformation Methods ([Knowledge-Based Systems 2019](https://doi.org/10.1016/j.knosys.2018.10.041)):
-
-Starting from version 4.0, the TSPred R-Package provides functions for addressing nonstationarity in time series. These functions implement several transformation methods which are known for aiding the prediction of nonstationary time series. Using ARMA as a baseline prediction model, TSPred enables the comparative analysis of the effects of each implemented nonstationary time series transformation method to the problem of time series prediction. 
-
-Datasets, code and results of a thorough experiment for reviewing nonstationary time series transformation methods using the functions available in TSPred are presented in the page:
-
-__[An Experimental Review of Nonstationary Time Series Transformation Methods](nonstationary-review)__
