@@ -1,5 +1,9 @@
 # Some empirical results of TSPred:
 
+This page provides code for obtaining some empirical results of TSPred regarding the task of predicting the fifth gap of missing observations of the CATS dataset.
+
+Different approaches were adopted combining data preprocessing and data modeling, either by the machine learning model SVM or by the deep learning model CNN. The time series in CATS are mostly nonstationary, thus a data preprocessing step also adopted based on the application of the splitting-based nonstationary time series transform EMD. The linear ARIMA model is selected as baseline, and the results from each approach are ranked based on MSE prediction errors.
+
 ### Loading the package
 ```r
 library(TSPred)
@@ -112,6 +116,13 @@ MLM_tests <- list(tspred_cnn_run,tspred_cnn_proc_run,tspred_svm_run,tspred_svm_p
 
 benchmarking <- benchmark(tspred_arima_run,MLM_tests,rank.by=c("MSE"))
 ```
+
+##### Discussions:
+* TSPred prediction results are competitive when comparing the errors produced by state-of-the-art prediction models adopted by CATS competitors.
+* The demand for the adoption of a suitable baseline model is noticeable.
+* The CNN and SVM could not outperform the baseline.
+* Introducing nonstationarity treatment resulted in smaller prediction errors.
+
 ---
 ### Plotting  prediction results
 ```r
