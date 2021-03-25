@@ -1,18 +1,24 @@
+# Some empirical results of TSPred:
+
+### Loading the package
 ```r
 library(TSPred)
 
+#Installing the required tensorflow version
 if(tensorflow::tf_version() < "2.0") tensorflow::install_tensorflow(version="2.0.0")
 ```
 
+### Defining the dataset
 ```r
-#Defining the dataset
 data(CATS,CATS.cont)
 data <- rbind(CATS[5],CATS.cont[5])
 test_len <- nrow(CATS.cont[5])
 ```
+---
+### Defining required objects for time series prediction 
 
+#### Defining data processing objects
 ```r
-# Defining data processing objects
 data_subsetting <- subsetting(test_len=test_len)
 
 mapping_based <- list(BCT=BoxCoxT(lambda=NULL))
@@ -25,22 +31,22 @@ normalization <- list(MM=MinMax(),
 sliding_window <- SW(window_len=5)
 ```
 
+#### Defining modeling objects
 ```r
-# Defining modeling objects
 ARIMA_model <- ARIMA()
 CNN_model <- Tensor_CNN(sw=sliding_window,proc=list(norm=normalization[["MM"]]))
 SVM_model <- SVM(sw=sliding_window,proc=list(norm=normalization[["MM"]]))
 ```
 
+#### Defining evaluation objects
 ```r
-#Defining evaluation objects
 mse_eval <- MSE_eval()
 ```
+---
+### Time series prediction approaches
 
+#### ARIMA (baseline)
 ```r
-#=============== TESTS =================
-
-#=========== ARIMA (baseline) =============
 tspred_arima <- tspred(subsetting=data_subsetting,
                        modeling=ARIMA_model,
                        evaluating=list(MSE=mse_eval))
@@ -48,8 +54,8 @@ tspred_arima <- tspred(subsetting=data_subsetting,
 tspred_arima_run <- workflow(tspred_arima,data=data,prep_test=TRUE,onestep=TRUE,eval_fitness=FALSE)
 ```
 
+#### CNN (do not beat the baseline)
 ```r
-#=========== CNN (do not beat the baseline) =============
 tspred_cnn <- tspred(subsetting=data_subsetting,
                      processing=NULL,
                      modeling=CNN_model,
@@ -58,8 +64,8 @@ tspred_cnn <- tspred(subsetting=data_subsetting,
 tspred_cnn_run <- workflow(tspred_cnn,data=data,prep_test=TRUE,onestep=TRUE,eval_fitness=FALSE)
 ```
 
+#### CNN+EMD (do not beat the baseline)
 ```r
-#=========== CNN+EMD (do not beat the baseline) =============
 tspred_cnn_proc <- tspred(subsetting=data_subsetting,
                      processing=list(EMD=splitting_based[["EMD"]]),
                      modeling=CNN_model,
@@ -68,8 +74,8 @@ tspred_cnn_proc <- tspred(subsetting=data_subsetting,
 tspred_cnn_proc_run <- workflow(tspred_cnn_proc,data=data,prep_test=TRUE,onestep=TRUE,eval_fitness=FALSE)
 ```
 
+#### SVM (do not beat the baseline)
 ```r
-#=========== SVM (do not beat the baseline) =============
 tspred_svm <- tspred(subsetting=data_subsetting,
                      processing=NULL,
                      modeling=SVM_model,
@@ -78,6 +84,7 @@ tspred_svm <- tspred(subsetting=data_subsetting,
 tspred_svm_run <- workflow(tspred_svm,data=data,prep_test=TRUE,onestep=TRUE,eval_fitness=FALSE)
 ```
 
+#### SVM+EMD (beat the baseline)
 ```r
 #=========== SVM+EMD (beat the baseline) =============
 tspred_svm_proc <- tspred(subsetting=data_subsetting,
@@ -88,8 +95,8 @@ tspred_svm_proc <- tspred(subsetting=data_subsetting,
 tspred_svm_proc_run <- workflow(tspred_svm_proc,data=data,prep_test=TRUE,onestep=TRUE,eval_fitness=FALSE)
 ```
 
+#### SVM+(BCT+EMD) (beat the baseline)
 ```r
-#=========== SVM+(BCT+EMD) (beat the baseline) =============
 tspred_svm_proc_2 <- tspred(subsetting=data_subsetting,
                             processing=list(BCT=mapping_based[["BCT"]],
                                             EMD=splitting_based[["EMD"]]),
@@ -98,16 +105,16 @@ tspred_svm_proc_2 <- tspred(subsetting=data_subsetting,
 
 tspred_svm_proc_2_run <- workflow(tspred_svm_proc_2,data=data,prep_test=TRUE,onestep=TRUE,eval_fitness=FALSE)
 ```
-
+---
+### Benchmarking prediction results
 ```r
 MLM_tests <- list(tspred_cnn_run,tspred_cnn_proc_run,tspred_svm_run,tspred_svm_proc_run)
 
 benchmarking <- benchmark(tspred_arima_run,MLM_tests,rank.by=c("MSE"))
 ```
-
+---
+### Plotting  prediction results
 ```r
-#================ Plot ==================
-
 predictions <- data.frame()
 
 models <- stringr::str_remove(names(benchmarking$ranked_tspred_objs), "MinMax-")
