@@ -118,7 +118,7 @@ benchmarking <- benchmark(tspred_arima_run,MLM_tests,rank.by=c("MSE"))
 ```
 
 ##### Discussions:
-* TSPred prediction results are competitive when comparing the errors produced by state-of-the-art prediction models adopted by CATS competitors.
+* TSPred prediction results are competitive when comparing the errors produced by CATS competitors.
 * The demand for the adoption of a suitable baseline model is noticeable.
 * The CNN and SVM could not outperform the baseline.
 * Introducing nonstationarity treatment resulted in smaller prediction errors.
