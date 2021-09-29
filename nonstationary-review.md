@@ -34,11 +34,11 @@ The presented datasets may be obtained by the following code:
 
 All datasets, implemented functions and results/plots of the described comparative review of nonstationary time series transformation methods (Manuscript Number KNOSYS-D-18-01175) are available in the following RData files.
 
-* For the CATS dataset: __[Exp_Results_CATS.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_CATS.RData)__
-* For the NN3 dataset: __[Exp_Results_NN3.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_NN3.RData)__
-* For the NN5 dataset: __[Exp_Results_NN5.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_NN5.RData)__
-* For the Ipea_D dataset: __[Exp_Results_IpeaData_D.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_IpeaData_D.RData)__
-* For the Ipea_M dataset: __[Exp_Results_IpeaData_M.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/06.18/exp/Exp_Results_IpeaData_M.RData)__
+* For the CATS dataset: __[Exp_Results_CATS.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/4.0/exp/Exp_Results_CATS.RData)__
+* For the NN3 dataset: __[Exp_Results_NN3.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/4.0/exp/Exp_Results_NN3.RData)__
+* For the NN5 dataset: __[Exp_Results_NN5.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/4.0/exp/Exp_Results_NN5.RData)__
+* For the Ipea_D dataset: __[Exp_Results_IpeaData_D.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/4.0/exp/Exp_Results_IpeaData_D.RData)__
+* For the Ipea_M dataset: __[Exp_Results_IpeaData_M.RData](https://github.com/RebeccaSalles/TSPred/blob/master/dev/4.0/exp/Exp_Results_IpeaData_M.RData)__
 
 By loading the R workspaces available in the presented RData files, the experiment and results can be reproduced by using the following calls:
 
